@@ -3,11 +3,9 @@ import { Header } from './components/Header';
 import { Orb, AgentState } from './components/Orb';
 import { ControlPanel } from './components/ControlPanel';
 import { useVapi } from './hooks/useVapi';
-import { DEFAULT_VOICE_ID } from './constants';
 
 function App() {
   const { volumeLevel, callStatus, conversationState, toggleCall } = useVapi();
-  const [selectedVoice, setSelectedVoice] = useState(DEFAULT_VOICE_ID);
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
@@ -22,16 +20,11 @@ function App() {
     setIsDarkMode(!isDarkMode);
   };
 
-  const handleToggle = () => {
-    toggleCall(selectedVoice);
-  };
-
-  // Map our hook's conversation state to the Orb's expected AgentState
-  // 'inactive' from hook maps to null for Orb
+  // Map conversation state to Orb's expected AgentState
   const agentState: AgentState = conversationState === 'inactive' ? null : conversationState;
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] dark:bg-zinc-950 text-slate-900 dark:text-slate-100 overflow-hidden flex flex-col font-sans selection:bg-gray-200 dark:selection:bg-zinc-800 transition-colors duration-300">
+    <div className="min-h-screen min-h-[100dvh] bg-[#FAFAFA] dark:bg-zinc-950 text-slate-900 dark:text-slate-100 overflow-hidden flex flex-col font-sans selection:bg-gray-200 dark:selection:bg-zinc-800 transition-colors duration-300">
       
       <Header 
         status={callStatus} 
@@ -39,8 +32,8 @@ function App() {
         onToggleTheme={toggleTheme}
       />
 
-      <main className="flex-grow flex flex-col items-center justify-center relative -mt-12 sm:-mt-20 px-4">
-        <div className="w-full h-[400px] sm:h-[600px] relative z-0 flex items-center justify-center">
+      <main className="flex-grow flex flex-col items-center justify-center relative px-4 pt-16 sm:pt-20">
+        <div className="w-full h-[350px] sm:h-[500px] md:h-[600px] relative z-0 flex items-center justify-center">
           <Orb 
             agentState={agentState} 
             volumeMode="manual" 
@@ -50,7 +43,7 @@ function App() {
         </div>
 
         {/* Status Text */}
-        <div className="absolute top-[70%] sm:top-[75%] text-center text-xs sm:text-sm text-gray-400 dark:text-gray-500 font-light tracking-wide h-6 transition-colors duration-300">
+        <div className="absolute top-[65%] sm:top-[70%] text-center text-sm sm:text-base text-gray-400 dark:text-gray-500 font-light tracking-wide h-6 transition-colors duration-300">
            {callStatus === 'active' && (
              <span className="animate-pulse">
                {conversationState === 'listening' ? 'Listening...' : 
@@ -64,9 +57,7 @@ function App() {
 
       <ControlPanel 
         status={callStatus}
-        selectedVoice={selectedVoice}
-        onVoiceChange={setSelectedVoice}
-        onToggleCall={handleToggle}
+        onToggleCall={toggleCall}
       />
       
     </div>

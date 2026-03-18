@@ -1,20 +1,36 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Vapi Voice Assistant Demo
 
-# Run and deploy your AI Studio app
+A simple demo app to showcase your Vapi voice assistant.
 
-This contains everything you need to run your app locally.
+## Setup
 
-View your app in AI Studio: https://ai.studio/apps/drive/17wb_e6mgLEBrOiaFbWoFLMzzZYZpIgEe
+1. Get your credentials from the Vapi dashboard:
+   - Public API Key
+   - Assistant ID
 
-## Run Locally
+2. Update the `.env.local` file:
+   ```
+   VITE_VAPI_PUBLIC_KEY=your_public_api_key_here
+   VITE_VAPI_ASSISTANT_ID=your_assistant_id_here
+   ```
 
-**Prerequisites:**  Node.js
+3. Install dependencies:
+   ```bash
+   npm install
+   ```
 
+4. Run the app:
+   ```bash
+   npm run dev
+   ```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Usage
+
+Simply press the "Start Call" button to begin a conversation with your voice assistant. The orb will visualize the conversation state:
+- Listening (when you speak)
+- Thinking (processing)
+- Speaking (when the assistant responds)
+
+Press "End Call" to terminate the conversation.
+
+All prompts and voice settings are configured in your Vapi dashboard.
